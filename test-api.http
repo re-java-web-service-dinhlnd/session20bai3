@@ -1,0 +1,28 @@
+### 1. Dang nhap lay Token
+POST http://localhost:8080/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "password": "password"
+}
+
+### 2. Goi API my-summary (thay access_token bang token nhan duoc tu buoc 1)
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{access_token}}
+
+### 3. Refresh Token (thay refresh_token bang token nhan duoc tu buoc 1)
+POST http://localhost:8080/api/inventory/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refresh_token}}"
+}
+
+### 4. Dang xuat
+POST http://localhost:8080/api/inventory/auth/logout
+Authorization: Bearer {{access_token}}
+
+### 5. Goi lai API my-summary bang token da bi revoke (mong doi loi 401)
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{access_token}}
